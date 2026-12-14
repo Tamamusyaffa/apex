@@ -16,7 +16,8 @@ Dibangun dengan **CodeIgniter 4.7.7** dan **Tailwind CSS 4.3**. CSS sudah dikomp
 - Halaman detail artikel dengan share WhatsApp/Facebook/email dan artikel terkait.
 - Halaman Tentang Kami dan halaman informasi legal yang datanya dikelola lewat CMS.
 - Halaman kontak dengan formulir (tersimpan di database), informasi kontak, FAQ, dan WhatsApp.
-- Tombol WhatsApp melayang di seluruh halaman + pesan otomatis per event.
+- Tombol WhatsApp melayang di seluruh halaman: membuka dialog pilihan topik dan pesan sebelum diarahkan ke WhatsApp.
+- Tombol WhatsApp pada header, detail event, dan halaman lain tetap bisa langsung membuka chat.
 - SEO: meta title/description, canonical, Open Graph, JSON-LD Event/BlogPosting, sitemap.xml, robots.txt.
 - Responsif, ringan, dan dapat digunakan tanpa framework JavaScript berat.
 
@@ -26,7 +27,9 @@ Dibangun dengan **CodeIgniter 4.7.7** dan **Tailwind CSS 4.3**. CSS sudah dikomp
 - CRUD Event (upload gambar, status draft/published, event unggulan, itinerary, fasilitas, SEO).
 - CRUD Artikel (rich text editor, status, tanggal terbit, penulis, SEO).
 - CRUD Halaman/CMS (tentang, syarat & ketentuan, kebijakan privasi, dan halaman baru).
-- Pengaturan website: identitas, hero homepage, gambar, statistik, kontak, WhatsApp, media sosial, dan SEO.
+- CMS landing page lengkap: identitas/brand, logo, favicon, hero, event unggulan, tentang, kategori, statistik, testimoni, jurnal, galeri, footer, kontak, media sosial, dan SEO.
+- Setiap bagian landing page dapat ditampilkan/disembunyikan dari pengaturan.
+- Semua teks, gambar, label kategori, dan testimoni di landing page dapat diedit dari 11 tab pengaturan.
 - Kotak masuk formulir kontak, status dibaca/belum, balas via email/WhatsApp, dan hapus pesan.
 - Profil admin: nama, email, avatar, dan ganti password.
 
@@ -115,6 +118,36 @@ Requirement ekstensi PHP: `intl`, `mbstring`, `mysqli`, `json`, `curl`, `openssl
 **Segera ganti password** melalui menu **Profil saya** setelah login pertama.
 
 > Ganti juga nomor WhatsApp, email, alamat, dan tautan sosial media pada menu **Pengaturan Website**. Data yang ada di repo masih berupa placeholder.
+
+### Mengelola konten landing page
+
+Buka **Dashboard → Pengaturan**. Tersedia 11 tab:
+
+| Tab | Yang diatur |
+|---|---|
+| Identitas & Brand | Nama website, wordmark, tagline, pengumuman, logo, favicon |
+| Hero | Semua teks hero, label tombol, gambar utama & gambar kecil, alt text |
+| Event Unggulan | Eyebrow, judul, deskripsi, label tombol, teks saat event kosong |
+| Tentang | Cerita, foto, kutipan, nilai, badge pengalaman, tombol |
+| Kategori | Judul bagian serta nama dan deskripsi setiap kategori aktivitas |
+| Statistik & Testimoni | Angka/label statistik dan tiga testimoni beserta nama pengunjung |
+| Jurnal & Galeri | Judul jurnal, label kategori artikel, teks galeri, handle Instagram |
+| Footer | Teks CTA penutup, judul kolom, label tautan, hak cipta, kredit |
+| Kontak | WhatsApp, email, alamat, jam operasional, peta |
+| Media Sosial | Instagram, Facebook, YouTube, TikTok |
+| SEO | Meta title, description, keywords default |
+
+Setiap tab dilengkapi pilihan **Tampilkan/Sembunyikan** untuk bagian yang relevan. Setelah selesai, klik **Simpan pengaturan**.
+
+- **Logo** tampil di header, footer, dan area admin. Gunakan PNG/JPG/WEBP dengan latar transparan bila memungkinkan.
+- **Favicon** tampil di tab browser. Gunakan PNG persegi 64×64 px atau file ICO.
+- Menghapus gambar dari pengaturan akan mengembalikan logo teks/favicon bawaan.
+
+Jika melakukan pembaruan dari versi awal, jalankan seeder untuk menambahkan field CMS baru tanpa menimpa konten yang sudah ada:
+
+```bash
+php spark db:seed ApexSeeder
+```
 
 ---
 
@@ -238,7 +271,7 @@ File `.env`, `vendor/`, `node_modules/`, `downloads/`, log, dan session sudah di
 
 - CSRF protection aktif secara global.
 - Password disimpan dengan `password_hash()`.
-- Upload gambar dibatasi tipe, ukuran, dan ekstensi hasil konversi; PHP dinonaktifkan di folder uploads melalui `.htaccess`.
+- Upload gambar/logo/favicon dibatasi tipe, ukuran, dan ekstensi hasil konversi; PHP dinonaktifkan di folder uploads melalui `.htaccess`. Favicon menerima PNG atau ICO.
 - Form kontak dibatasi throttling 3 pesan per menit per IP.
 - Login dibatasi 10 percobaan per 10 menit.
 - Jangan menaruh kredensial database di repository. Gunakan `.env` di server.

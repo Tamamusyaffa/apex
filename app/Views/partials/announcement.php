@@ -1,5 +1,6 @@
 <?php
-$announcement = site_setting('announcement_text');
+$announcement = cms_setting('announcement_text');
+$topLocation  = cms_setting('topbar_location');
 $socials      = array_filter([
     'instagram' => site_setting('instagram'),
     'facebook'  => site_setting('facebook'),
@@ -16,11 +17,15 @@ $socials      = array_filter([
             <?= icon('arrow-right', 'hidden h-3 w-3 shrink-0 sm:block') ?>
         </a>
         <div class="hidden items-center gap-4 text-[10px] font-bold uppercase tracking-[0.14em] text-sand-200/60 md:flex">
-            <span class="flex items-center gap-1.5">
-                <?= icon('map-pin', 'h-3 w-3') ?>
-                Yogyakarta, Indonesia
-            </span>
-            <span class="h-3 w-px bg-white/15"></span>
+            <?php if ($topLocation !== '') : ?>
+                <span class="flex items-center gap-1.5">
+                    <?= icon('map-pin', 'h-3 w-3') ?>
+                    <?= esc($topLocation) ?>
+                </span>
+            <?php endif; ?>
+            <?php if ($topLocation !== '' && $socials) : ?>
+                <span class="h-3 w-px bg-white/15"></span>
+            <?php endif; ?>
             <div class="flex items-center gap-3">
                 <?php foreach ($socials as $name => $url) : ?>
                     <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer" class="transition hover:text-white" aria-label="<?= esc(ucfirst($name)) ?>">

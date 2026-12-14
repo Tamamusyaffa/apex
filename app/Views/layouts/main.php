@@ -20,8 +20,8 @@
     <meta property="og:image" content="<?= esc(media_url($ogImage ?? site_setting('hero_image'))) ?>">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="<?= base_url('favicon.svg') ?>" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="<?= base_url('favicon.svg') ?>">
+    <link rel="icon" href="<?= esc(favicon_url(), 'attr') ?>" type="<?= esc(favicon_mime(), 'attr') ?>">
+    <link rel="apple-touch-icon" href="<?= esc(favicon_url(), 'attr') ?>">
 
     <link rel="preload" href="<?= base_url('assets/fonts/fraunces-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= base_url('assets/fonts/manrope-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>

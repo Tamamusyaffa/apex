@@ -40,7 +40,7 @@ class Events extends BaseController
             'pager'       => $pager,
             'category'    => $category,
             'search'      => $search,
-            'categories'  => $config->eventCategories,
+            'categories'  => event_categories(),
             'title'       => 'Open Trip & Event Outdoor — Apex Event Organizer',
             'metaDescription' => 'Jelajahi open trip hiking, camping, rafting, dan ekspedisi bersama Apex Event Organizer. Pilih petualanganmu berikutnya.',
         ]);
@@ -56,7 +56,7 @@ class Events extends BaseController
         }
 
         $config    = config('Apex');
-        $category  = $config->eventCategories[$event['category']] ?? 'Adventure';
+        $category  = event_category_label($event['category']);
         $facilities = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $event['facilities']) ?: [])));
         $related   = $model->related((int) $event['id'], $event['category'], 3);
 

@@ -6,8 +6,10 @@
  * @var string      $help
  * @var string|null $removeName
  */
-$previewId = 'preview-' . preg_replace('/[^a-z0-9_-]/i', '-', $name);
-$current   = $current ?? '';
+$previewId    = 'preview-' . preg_replace('/[^a-z0-9_-]/i', '-', $name);
+$current      = $current ?? '';
+$previewClass = $previewClass ?? '';
+$previewAspect = $previewAspect ?? 'aspect-[16/9]';
 ?>
 <div class="rounded-xl border border-stone-200 bg-white p-4">
     <div class="flex items-start justify-between gap-3">
@@ -17,7 +19,7 @@ $current   = $current ?? '';
         </div>
     </div>
     <div class="mt-3 overflow-hidden rounded-lg border border-stone-200 bg-stone-100">
-        <img id="<?= esc($previewId, 'attr') ?>" src="<?= esc(media_url($current ?: 'assets/img/placeholder.svg'), 'attr') ?>" alt="Preview <?= esc($label, 'attr') ?>" class="aspect-[16/9] w-full object-cover">
+        <img id="<?= esc($previewId, 'attr') ?>" src="<?= esc(media_url($current ?: 'assets/img/placeholder.svg'), 'attr') ?>" alt="Preview <?= esc($label, 'attr') ?>" class="<?= esc($previewAspect) ?> w-full object-cover <?= esc($previewClass) ?>">
     </div>
     <div class="mt-3 flex flex-wrap items-center gap-3">
         <label class="admin-btn admin-btn-muted cursor-pointer">

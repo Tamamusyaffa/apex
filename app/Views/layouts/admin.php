@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#081f16">
     <meta name="robots" content="noindex, nofollow">
     <title><?= esc($title ?? 'Admin — Apex Event Organizer') ?></title>
-    <link rel="icon" href="<?= base_url('favicon.svg') ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= esc(favicon_url(), 'attr') ?>" type="<?= esc(favicon_mime(), 'attr') ?>">
     <link rel="preload" href="<?= base_url('assets/fonts/fraunces-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= base_url('assets/fonts/manrope-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/app.css') ?>">

@@ -52,7 +52,7 @@ abstract class BaseAdmin extends BaseController
      *
      * @return array{path: string|null, error: string|null}
      */
-    protected function handleUpload(string $field, string $folder, ?string $current = null): array
+    protected function handleUpload(string $field, string $folder, ?string $current = null, bool $allowIcon = false): array
     {
         $file = $this->request->getFile($field);
 
@@ -72,15 +72,20 @@ abstract class BaseAdmin extends BaseController
             'image/gif'  => 'gif',
         ];
 
+        if ($allowIcon) {
+            $extensions['image/x-icon']       = 'ico';
+            $extensions['image/vnd.microsoft.icon'] = 'ico';
+        }
+
         if (! isset($extensions[$mime])) {
-            return ['path' => $current, 'error' => 'Format gambar harus JPG, PNG, WEBP, atau GIF.'];
+            return ['path' => $current, 'error' => $allowIcon ? 'Format favicon harus PNG atau ICO.' : 'Format gambar harus JPG, PNG, WEBP, atau GIF.'];
         }
 
         if ($file->getSize() > 4 * 1024 * 1024) {
             return ['path' => $current, 'error' => 'Ukuran gambar maksimal 4 MB.'];
         }
 
-        if (@getimagesize($file->getTempName()) === false) {
+        if (! in_array($mime, ['image/x-icon', 'image/vnd.microsoft.icon'], true) && @getimagesize($file->getTempName()) === false) {
             return ['path' => $current, 'error' => 'File yang diunggah bukan gambar yang valid.'];
         }
 

@@ -21,8 +21,114 @@
         initConfirmations();
         initPasswordToggles();
         initAutoSubmit();
+        initWhatsAppModal();
         initFlashDismiss();
     });
+
+    function initWhatsAppModal() {
+        const modal = document.querySelector('[data-wa-modal]');
+        if (!modal) return;
+
+        const openers = document.querySelectorAll('[data-wa-modal-open]');
+        const message = modal.querySelector('[data-wa-message]');
+        const submit = modal.querySelector('[data-wa-submit]');
+        const counter = modal.querySelector('[data-wa-count]');
+        const topics = modal.querySelectorAll('[data-wa-topic]');
+        const dialog = modal.querySelector('[role="dialog"]');
+
+        if (!message || !submit) return;
+
+        const baseUrl = submit.dataset.waBase || '';
+        const defaultText = (submit.dataset.waDefault || '').trim();
+        let lastFocused = null;
+
+        const buildUrl = () => {
+            const text = message.value.trim() || defaultText;
+            return `${baseUrl}?text=${encodeURIComponent(text)}`;
+        };
+
+        const update = () => {
+            submit.href = buildUrl();
+            if (counter) counter.textContent = `${message.value.length}/1000`;
+        };
+
+        const setOpen = (open) => {
+            modal.classList.toggle('hidden', !open);
+            document.body.classList.toggle('overflow-hidden', open);
+
+            if (open) {
+                lastFocused = document.activeElement;
+                update();
+                window.setTimeout(() => {
+                    message.focus();
+                    message.setSelectionRange(message.value.length, message.value.length);
+                }, 40);
+            } else {
+                if (lastFocused && typeof lastFocused.focus === 'function') {
+                    lastFocused.focus();
+                }
+            }
+        };
+
+        openers.forEach((opener) => {
+            opener.addEventListener('click', (event) => {
+                event.preventDefault();
+                setOpen(true);
+            });
+        });
+
+        modal.querySelectorAll('[data-wa-modal-close]').forEach((button) => {
+            button.addEventListener('click', () => setOpen(false));
+        });
+
+        topics.forEach((topic) => {
+            topic.addEventListener('click', () => {
+                topics.forEach((item) => item.classList.remove('is-active'));
+                topic.classList.add('is-active');
+                message.value = topic.dataset.waTopic || '';
+                update();
+                message.focus();
+            });
+        });
+
+        message.addEventListener('input', () => {
+            if (message.value === '') {
+                topics.forEach((item) => item.classList.remove('is-active'));
+            }
+            update();
+        });
+
+        submit.addEventListener('click', () => {
+            window.setTimeout(() => setOpen(false), 150);
+        });
+
+        modal.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+                return;
+            }
+
+            if (event.key !== 'Tab' || !dialog) return;
+
+            const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')]
+                .filter((el) => el.offsetParent !== null);
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+
+        update();
+    }
 
     function initMobileMenu() {
         const button = document.getElementById('mobile-menu-button');
@@ -209,6 +315,13 @@
         const hash = window.location.hash.replace('#', '');
         const valid = [...tabs].some((tab) => tab.dataset.settingsTab === hash);
         activate(valid ? hash : tabs[0].dataset.settingsTab, false);
+
+        window.addEventListener('hashchange', () => {
+            const next = window.location.hash.replace('#', '');
+            if ([...tabs].some((tab) => tab.dataset.settingsTab === next)) {
+                activate(next, false);
+            }
+        });
     }
 
     function initRichEditors() {

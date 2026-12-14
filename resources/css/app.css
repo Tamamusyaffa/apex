@@ -475,6 +475,14 @@
         @apply flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-stone-300 bg-stone-50/60 px-4 py-6 text-center transition hover:border-forest-400 hover:bg-forest-50/40;
     }
 
+    .wa-topic-btn {
+        @apply inline-flex items-center rounded-full border border-stone-300 bg-white px-3.5 py-2 text-[11px] font-bold text-stone-600 transition hover:border-forest-700 hover:text-forest-900;
+    }
+
+    .wa-topic-btn.is-active {
+        @apply border-forest-900 bg-forest-900 text-white;
+    }
+
     .settings-tab {
         @apply text-stone-500 hover:bg-stone-100 hover:text-forest-900;
     }

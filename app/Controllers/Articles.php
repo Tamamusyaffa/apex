@@ -39,7 +39,7 @@ class Articles extends BaseController
             'pager'      => $pager,
             'category'   => $category,
             'search'     => $search,
-            'categories' => $config->articleCategories,
+            'categories' => article_categories(),
             'title'      => 'Jurnal & Panduan Outdoor — Apex Event Organizer',
             'metaDescription' => 'Tips mendaki, panduan destinasi, cerita perjalanan, dan cara menjaga alam dari tim Apex Event Organizer.',
         ]);
@@ -54,8 +54,7 @@ class Articles extends BaseController
             throw PageNotFoundException::forPageNotFound('Artikel tidak ditemukan.');
         }
 
-        $config       = config('Apex');
-        $category     = $config->articleCategories[$article['category']] ?? 'Jurnal';
+        $category     = article_category_label($article['category']);
         $related      = $model->related((int) $article['id'], $article['category'], 3);
 
         return $this->render('articles/show', [

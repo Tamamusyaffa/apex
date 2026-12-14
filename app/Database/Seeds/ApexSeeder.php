@@ -21,68 +21,41 @@ class ApexSeeder extends Seeder
             ]);
         }
 
-        if ($this->db->table('site_settings')->countAllResults() === 0) {
-            $settings = [
-                ['site_name', 'Apex Event Organizer', 'general'],
-                ['site_short_name', 'Apex', 'general'],
-                ['site_tagline', 'Outdoor Event & Adventure', 'general'],
-                ['site_description', 'Apex Event Organizer merancang open trip, pendakian, camping, rafting, dan team building yang aman dan berkesan di seluruh Indonesia.', 'general'],
-                ['footer_description', 'Kami percaya petualangan terbaik adalah yang membuat pulang dengan cerita baru. Sejak 2019, Apex menemani ribuan orang menjelajah alam Indonesia dengan aman dan bertanggung jawab.', 'general'],
-                ['logo', '', 'general'],
+        // Seed semua pengaturan default yang belum ada di database.
+        // Pengaturan yang sudah ada tidak ditimpa agar konten admin aman.
+        $apexConfig = config('Apex');
+        $existing   = array_column(
+            $this->db->table('site_settings')->select('setting_key')->get()->getResultArray(),
+            'setting_key'
+        );
 
-                ['whatsapp_number', '6281234567890', 'contact'],
-                ['whatsapp_display', '+62 812-3456-7890', 'contact'],
-                ['whatsapp_message', 'Halo Apex Event Organizer! Saya ingin berkonsultasi tentang petualangan outdoor.', 'contact'],
-                ['phone', '+62 812-3456-7890', 'contact'],
-                ['email', 'halo@apexeventorganizer.id', 'contact'],
-                ['address', 'Jl. Kaliurang KM 9, Sleman, D.I. Yogyakarta 55581', 'contact'],
-                ['operational_hours', 'Senin–Sabtu · 08.00–18.00 WIB', 'contact'],
-                ['maps_url', 'https://maps.google.com/?q=Kaliurang+Yogyakarta', 'contact'],
+        $defaults = [];
 
-                ['instagram', 'https://instagram.com/apexeventorganizer', 'social'],
-                ['facebook', 'https://facebook.com/apexeventorganizer', 'social'],
-                ['youtube', 'https://youtube.com/@apexeventorganizer', 'social'],
-                ['tiktok', 'https://tiktok.com/@apexeventorganizer', 'social'],
-
-                ['hero_eyebrow', 'Outdoor Event & Adventure', 'home'],
-                ['hero_title', 'Temukan sisi liar', 'home'],
-                ['hero_title_accent', 'dalam dirimu.', 'home'],
-                ['hero_subtitle', 'Apex merancang perjalanan outdoor yang aman, bermakna, dan tak mudah dilupakan. Dari puncak gunung hingga derasnya sungai — waktunya keluar, bergerak, dan hidup lebih penuh.', 'home'],
-                ['hero_image', 'uploads/settings/hero.jpg', 'home'],
-                ['hero_secondary_image', 'uploads/settings/hero-secondary.jpg', 'home'],
-                ['hero_badge_location', 'Gunung Prau, Jawa Tengah', 'home'],
-                ['hero_stat_number', '7+', 'home'],
-                ['hero_stat_label', 'Tahun mengantar petualangan', 'home'],
-
-                ['about_eyebrow', 'Tentang Apex', 'home'],
-                ['about_title', 'Bukan sekadar trip. Ini cara pulang ke diri sendiri.', 'home'],
-                ['about_text_1', 'Apex lahir dari kecintaan pada alam dan keyakinan bahwa petualangan bisa mengubah cara kita melihat hidup. Kami merancang setiap perjalanan dengan detail: pemandu berpengalaman, logistik yang matang, dan ritme yang membuat semua orang nyaman.', 'home'],
-                ['about_text_2', 'Kami tidak hanya membawa kamu ke tempat baru. Kami mengajakmu bertemu orang baru, belajar menghargai alam, dan pulang dengan cerita yang layak diceritakan ulang.', 'home'],
-                ['about_image_1', 'uploads/settings/about-1.jpg', 'home'],
-                ['about_image_2', 'uploads/settings/about-2.jpg', 'home'],
-
-                ['stat_events', '180+', 'home'],
-                ['stat_members', '4.800+', 'home'],
-                ['stat_rating', '4.9', 'home'],
-                ['stat_destinations', '32', 'home'],
-
-                ['announcement_text', 'Open trip bulan ini sudah dibuka — kuota terbatas!', 'home'],
-                ['cta_title', 'Siap untuk petualangan berikutnya?', 'home'],
-                ['cta_text', 'Ceritakan rencanamu. Tim kami siap membantu memilih rute, paket, dan jadwal yang paling pas untukmu.', 'home'],
-
-                ['meta_title', 'Apex Event Organizer — Outdoor Event & Adventure Indonesia', 'seo'],
-                ['meta_description', 'Open trip hiking, camping, rafting, dan team building di Indonesia bersama Apex Event Organizer. Aman, terencana, dan penuh cerita.', 'seo'],
-                ['meta_keywords', 'event organizer outdoor, open trip hiking, camping, rafting, pendakian, team building, Apex Event Organizer', 'seo'],
+        foreach ($apexConfig->settingFields as $key => $meta) {
+            $defaults[$key] = [
+                'value' => (string) ($meta['default'] ?? ''),
+                'group' => $meta['group'] ?? 'general',
             ];
+        }
 
-            foreach ($settings as [$key, $value, $group]) {
-                $this->db->table('site_settings')->insert([
-                    'setting_key'   => $key,
-                    'setting_value' => $value,
-                    'setting_group' => $group,
-                    'updated_at'    => $now,
-                ]);
+        foreach ($apexConfig->settingUploads as $key => $meta) {
+            $defaults[$key] = [
+                'value' => (string) ($meta['default'] ?? ''),
+                'group' => $meta['group'] ?? 'general',
+            ];
+        }
+
+        foreach ($defaults as $key => $meta) {
+            if (in_array($key, $existing, true)) {
+                continue;
             }
+
+            $this->db->table('site_settings')->insert([
+                'setting_key'   => $key,
+                'setting_value' => $meta['value'],
+                'setting_group' => $meta['group'],
+                'updated_at'    => $now,
+            ]);
         }
 
         if ($this->db->table('events')->countAllResults() === 0) {

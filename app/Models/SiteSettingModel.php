@@ -35,13 +35,15 @@ class SiteSettingModel extends Model
 
     /**
      * @param array<string, string|null> $values
+     * @param array<string, string>      $groups Setting key => group name.
      */
-    public function saveSettings(array $values, string $group = 'general'): void
+    public function saveSettings(array $values, array $groups = []): void
     {
         $now = date('Y-m-d H:i:s');
 
         foreach ($values as $key => $value) {
             $existing = $this->where('setting_key', $key)->first();
+            $group    = $groups[$key] ?? ($existing['setting_group'] ?? 'general');
 
             if ($existing) {
                 $this->update((int) $existing['id'], [

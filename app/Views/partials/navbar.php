@@ -1,6 +1,9 @@
 <?php
-$logo = site_setting('logo');
-$navItems = [
+$logo      = cms_setting('logo');
+$shortName = cms_setting('site_short_name') ?: 'Apex';
+$logoSub   = cms_setting('logo_subtext');
+$headerCta = cms_setting('header_cta_label');
+$navItems  = [
     ['label' => 'Beranda', 'url' => site_url('/'), 'match' => url_is('/')],
     ['label' => 'Event', 'url' => site_url('event'), 'match' => url_is('event*')],
     ['label' => 'Jurnal', 'url' => site_url('artikel'), 'match' => url_is('artikel*')],
@@ -22,8 +25,10 @@ $navItems = [
                     <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-sand-50 bg-ember-500"></span>
                 </span>
                 <span class="flex flex-col leading-none">
-                    <span class="font-display text-[25px] font-bold tracking-[-0.045em] text-forest-950">Apex<span class="text-ember-500">.</span></span>
-                    <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-stone-600">Event Organizer</span>
+                    <span class="font-display text-[25px] font-bold tracking-[-0.045em] text-forest-950"><?= esc($shortName) ?><span class="text-ember-500">.</span></span>
+                    <?php if ($logoSub !== '') : ?>
+                        <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-stone-600"><?= esc($logoSub) ?></span>
+                    <?php endif; ?>
                 </span>
             <?php endif; ?>
         </a>
@@ -35,10 +40,12 @@ $navItems = [
         </nav>
 
         <div class="flex items-center gap-2.5">
-            <a href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden sm:inline-flex">
-                <?= icon('whatsapp', 'h-4 w-4') ?>
-                <span>Ngobrol dengan kami</span>
-            </a>
+            <?php if ($headerCta !== '') : ?>
+                <a href="<?= esc(whatsapp_url(), 'attr') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden sm:inline-flex">
+                    <?= icon('whatsapp', 'h-4 w-4') ?>
+                    <span><?= esc($headerCta) ?></span>
+                </a>
+            <?php endif; ?>
             <button type="button" id="mobile-menu-button" class="grid h-11 w-11 place-items-center rounded-full border border-stone-300 text-forest-950 transition hover:border-forest-900 hover:bg-white min-[960px]:hidden" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
                 <span class="menu-open-icon"><?= icon('menu', 'h-5 w-5') ?></span>
                 <span class="menu-close-icon hidden"><?= icon('x', 'h-5 w-5') ?></span>

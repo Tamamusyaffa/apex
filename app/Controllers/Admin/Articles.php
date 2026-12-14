@@ -44,7 +44,7 @@ class Articles extends BaseAdmin
         return $this->adminView('admin/articles/form', [
             'title'      => 'Artikel Baru — Apex Admin',
             'article'    => $this->emptyArticle(),
-            'categories' => config('Apex')->articleCategories,
+            'categories' => article_categories(),
             'isEdit'     => false,
             'formAction' => site_url('admin/articles'),
         ]);
@@ -89,7 +89,7 @@ class Articles extends BaseAdmin
         return $this->adminView('admin/articles/form', [
             'title'      => 'Edit Artikel — Apex Admin',
             'article'    => $article,
-            'categories' => config('Apex')->articleCategories,
+            'categories' => article_categories(),
             'isEdit'     => true,
             'formAction' => site_url('admin/articles/' . $id . '/update'),
         ]);

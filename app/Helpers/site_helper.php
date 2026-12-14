@@ -44,6 +44,111 @@ if (! function_exists('site_setting')) {
     }
 }
 
+if (! function_exists('cms_defaults')) {
+    /**
+     * Default values for all editable website content fields.
+     *
+     * @return array<string, string>|string
+     */
+    function cms_defaults(?string $key = null)
+    {
+        static $defaults = null;
+
+        if ($defaults === null) {
+            $defaults = [];
+            $config   = config('Apex');
+
+            foreach ($config->settingFields as $fieldKey => $field) {
+                $defaults[$fieldKey] = (string) ($field['default'] ?? '');
+            }
+
+            foreach ($config->settingUploads as $uploadKey => $upload) {
+                $defaults[$uploadKey] = (string) ($upload['default'] ?? '');
+            }
+        }
+
+        if ($key !== null) {
+            return $defaults[$key] ?? '';
+        }
+
+        return $defaults;
+    }
+}
+
+if (! function_exists('cms_setting')) {
+    /**
+     * Read a CMS value. Unlike site_setting(), an intentionally empty value
+     * in the database is preserved so admin can hide text or sections.
+     */
+    function cms_setting(string $key, ?string $fallback = null): string
+    {
+        $settings = site_settings();
+
+        if (array_key_exists($key, $settings)) {
+            return (string) $settings[$key];
+        }
+
+        return $fallback ?? (string) cms_defaults($key);
+    }
+}
+
+if (! function_exists('cms_enabled')) {
+    function cms_enabled(string $key): bool
+    {
+        return cms_setting($key) === '1';
+    }
+}
+
+if (! function_exists('favicon_url')) {
+    function favicon_url(): string
+    {
+        $favicon = cms_setting('favicon');
+
+        return $favicon !== '' ? media_url($favicon) : base_url('favicon.svg');
+    }
+}
+
+if (! function_exists('favicon_mime')) {
+    function favicon_mime(): string
+    {
+        $favicon = cms_setting('favicon');
+
+        if ($favicon === '') {
+            return 'image/svg+xml';
+        }
+
+        $extension = strtolower(pathinfo((string) parse_url($favicon, PHP_URL_PATH), PATHINFO_EXTENSION));
+
+        return match ($extension) {
+            'ico'   => 'image/x-icon',
+            'png'   => 'image/png',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'webp'  => 'image/webp',
+            'gif'   => 'image/gif',
+            'svg'   => 'image/svg+xml',
+            default => 'image/png',
+        };
+    }
+}
+
+if (! function_exists('name_initials')) {
+    function name_initials(?string $name, string $fallback = 'AP'): string
+    {
+        $name  = trim((string) $name);
+        $parts = preg_split('/\s+/u', $name) ?: [];
+
+        if ($parts === [] || $parts[0] === '') {
+            return $fallback;
+        }
+
+        if (count($parts) === 1) {
+            return mb_strtoupper(mb_substr($parts[0], 0, 2));
+        }
+
+        return mb_strtoupper(mb_substr($parts[0], 0, 1) . mb_substr($parts[count($parts) - 1], 0, 1));
+    }
+}
+
 if (! function_exists('media_url')) {
     function media_url(?string $path, string $fallback = 'assets/img/placeholder.svg'): string
     {
@@ -225,7 +330,39 @@ if (! function_exists('event_status_badge')) {
 if (! function_exists('event_category_label')) {
     function event_category_label(?string $key): string
     {
-        return config('Apex')->eventCategories[$key] ?? 'Adventure';
+        $key     = (string) $key;
+        $default = config('Apex')->eventCategories[$key] ?? 'Adventure';
+        $value   = cms_setting('category_' . str_replace('-', '_', $key) . '_label', $default);
+
+        return $value !== '' ? $value : $default;
+    }
+}
+
+if (! function_exists('event_category_description')) {
+    function event_category_description(?string $key): string
+    {
+        $key      = (string) $key;
+        $defaults = config('Apex')->categoryHighlights;
+        $default  = $defaults[$key]['description'] ?? '';
+        $value    = cms_setting('category_' . str_replace('-', '_', $key) . '_description', $default);
+
+        return $value !== '' ? $value : $default;
+    }
+}
+
+if (! function_exists('event_categories')) {
+    /**
+     * @return array<string, string>
+     */
+    function event_categories(): array
+    {
+        $categories = [];
+
+        foreach (array_keys(config('Apex')->eventCategories) as $key) {
+            $categories[$key] = event_category_label($key);
+        }
+
+        return $categories;
     }
 }
 
@@ -241,7 +378,27 @@ if (! function_exists('event_category_icon')) {
 if (! function_exists('article_category_label')) {
     function article_category_label(?string $key): string
     {
-        return config('Apex')->articleCategories[$key] ?? 'Jurnal';
+        $key     = (string) $key;
+        $default = config('Apex')->articleCategories[$key] ?? 'Jurnal';
+        $value   = cms_setting('article_category_' . $key . '_label', $default);
+
+        return $value !== '' ? $value : $default;
+    }
+}
+
+if (! function_exists('article_categories')) {
+    /**
+     * @return array<string, string>
+     */
+    function article_categories(): array
+    {
+        $categories = [];
+
+        foreach (array_keys(config('Apex')->articleCategories) as $key) {
+            $categories[$key] = article_category_label($key);
+        }
+
+        return $categories;
     }
 }
 

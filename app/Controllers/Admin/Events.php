@@ -44,7 +44,7 @@ class Events extends BaseAdmin
         return $this->adminView('admin/events/form', [
             'title'        => 'Event Baru — Apex Admin',
             'event'        => $this->emptyEvent(),
-            'categories'   => config('Apex')->eventCategories,
+            'categories'   => event_categories(),
             'difficulties' => config('Apex')->difficulties,
             'isEdit'       => false,
             'formAction'   => site_url('admin/events'),
@@ -92,7 +92,7 @@ class Events extends BaseAdmin
         return $this->adminView('admin/events/form', [
             'title'        => 'Edit Event — Apex Admin',
             'event'        => $event,
-            'categories'   => config('Apex')->eventCategories,
+            'categories'   => event_categories(),
             'difficulties' => config('Apex')->difficulties,
             'isEdit'       => true,
             'formAction'   => site_url('admin/events/' . $id . '/update'),
