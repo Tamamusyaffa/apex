@@ -1,0 +1,31 @@
+<?php
+
+// Pesan validasi dalam Bahasa Indonesia. Rule yang tidak ada akan memakai fallback English.
+return [
+    'required'              => 'Kolom {field} wajib diisi.',
+    'min_length'            => 'Kolom {field} minimal {param} karakter.',
+    'max_length'            => 'Kolom {field} maksimal {param} karakter.',
+    'valid_email'           => 'Kolom {field} harus berupa alamat email yang valid.',
+    'valid_date'            => 'Kolom {field} harus berisi tanggal yang valid.',
+    'in_list'               => 'Kolom {field} harus salah satu dari: {param}.',
+    'numeric'               => 'Kolom {field} harus berisi angka.',
+    'integer'               => 'Kolom {field} harus berisi bilangan bulat.',
+    'is_natural'            => 'Kolom {field} hanya boleh berisi angka.',
+    'is_natural_no_zero'    => 'Kolom {field} harus berupa angka dan lebih besar dari nol.',
+    'greater_than'          => 'Kolom {field} harus berisi angka lebih besar dari {param}.',
+    'greater_than_equal_to' => 'Kolom {field} harus berisi angka minimal {param}.',
+    'less_than'             => 'Kolom {field} harus berisi angka lebih kecil dari {param}.',
+    'less_than_equal_to'    => 'Kolom {field} harus berisi angka maksimal {param}.',
+    'matches'               => 'Kolom {field} tidak sama dengan kolom {param}.',
+    'is_unique'             => 'Nilai pada kolom {field} sudah digunakan.',
+    'valid_url'             => 'Kolom {field} harus berupa URL yang valid.',
+    'valid_url_strict'      => 'Kolom {field} harus berupa URL yang valid.',
+    'alpha_numeric'         => 'Kolom {field} hanya boleh berisi huruf dan angka.',
+    'alpha_numeric_space'   => 'Kolom {field} hanya boleh berisi huruf, angka, dan spasi.',
+    'regex_match'           => 'Format kolom {field} tidak valid.',
+    'uploaded'              => 'File {field} gagal diunggah.',
+    'max_size'              => 'Ukuran file {field} terlalu besar.',
+    'is_image'              => 'File {field} bukan gambar yang valid.',
+    'mime_in'               => 'Tipe file {field} tidak didukung.',
+    'ext_in'                => 'Ekstensi file {field} tidak didukung.',
+];

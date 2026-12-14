@@ -1,0 +1,297 @@
+(() => {
+    'use strict';
+
+    const ready = (callback) => {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', callback, { once: true });
+        } else {
+            callback();
+        }
+    };
+
+    ready(() => {
+        initMobileMenu();
+        initHeader();
+        initReveal();
+        initUploadPreviews();
+        initSlugFields();
+        initAdminSidebar();
+        initSettingsTabs();
+        initRichEditors();
+        initConfirmations();
+        initPasswordToggles();
+        initAutoSubmit();
+        initFlashDismiss();
+    });
+
+    function initMobileMenu() {
+        const button = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        if (!button || !menu) return;
+
+        const openIcon = button.querySelector('.menu-open-icon');
+        const closeIcon = button.querySelector('.menu-close-icon');
+
+        const setOpen = (open) => {
+            menu.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', String(open));
+            openIcon?.classList.toggle('hidden', open);
+            closeIcon?.classList.toggle('hidden', !open);
+        };
+
+        button.addEventListener('click', () => {
+            setOpen(menu.classList.contains('hidden'));
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setOpen(false);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 960) setOpen(false);
+        });
+    }
+
+    function initHeader() {
+        const header = document.querySelector('[data-site-header]');
+        if (!header) return;
+
+        const update = () => {
+            header.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+    }
+
+    function initReveal() {
+        const items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+            items.forEach((item) => item.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        items.forEach((item) => observer.observe(item));
+    }
+
+    function initUploadPreviews() {
+        document.querySelectorAll('[data-image-input]').forEach((input) => {
+            const targetSelector = input.dataset.previewTarget;
+            const target = targetSelector ? document.querySelector(targetSelector) : null;
+            const fileName = input.closest('label')?.querySelector('[data-file-name]');
+
+            input.addEventListener('change', () => {
+                const file = input.files?.[0];
+
+                if (!file) return;
+
+                if (fileName) fileName.textContent = file.name;
+
+                if (target && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+
+                    reader.addEventListener('load', () => {
+                        target.src = String(reader.result);
+                        target.classList.remove('hidden');
+                        document.getElementById('avatar-initials')?.classList.add('hidden');
+                    });
+
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    }
+
+    function slugify(value) {
+        return value
+            .toString()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/&/g, ' dan ')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '');
+    }
+
+    function initSlugFields() {
+        const source = document.querySelector('[data-slug-source]');
+        const target = document.querySelector('[data-slug-target]');
+
+        if (!source || !target) return;
+
+        let auto = target.value.trim() === '';
+        target.dataset.auto = String(auto);
+
+        target.addEventListener('input', () => {
+            auto = target.value.trim() === '';
+            target.dataset.auto = String(auto);
+        });
+
+        source.addEventListener('input', () => {
+            if (auto) target.value = slugify(source.value);
+        });
+    }
+
+    function initAdminSidebar() {
+        const toggle = document.querySelector('[data-sidebar-toggle]');
+        const sidebar = document.querySelector('[data-admin-sidebar]');
+        const overlay = document.querySelector('[data-sidebar-overlay]');
+
+        if (!toggle || !sidebar) return;
+
+        const setOpen = (open) => {
+            sidebar.classList.toggle('-translate-x-full', !open);
+            overlay?.classList.toggle('hidden', !open);
+            document.body.classList.toggle('overflow-hidden', open);
+        };
+
+        toggle.addEventListener('click', () => {
+            setOpen(sidebar.classList.contains('-translate-x-full'));
+        });
+
+        sidebar.querySelectorAll('[data-sidebar-close]').forEach((button) => {
+            button.addEventListener('click', () => setOpen(false));
+        });
+
+        overlay?.addEventListener('click', () => setOpen(false));
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') setOpen(false);
+        });
+    }
+
+    function initSettingsTabs() {
+        const tabs = document.querySelectorAll('[data-settings-tab]');
+        const panels = document.querySelectorAll('[data-settings-panel]');
+
+        if (!tabs.length || !panels.length) return;
+
+        const activate = (name, updateHash = true) => {
+            tabs.forEach((tab) => {
+                const active = tab.dataset.settingsTab === name;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', String(active));
+            });
+
+            panels.forEach((panel) => {
+                panel.classList.toggle('hidden', panel.dataset.settingsPanel !== name);
+            });
+
+            const hiddenTab = document.getElementById('active-settings-tab');
+            if (hiddenTab) hiddenTab.value = name;
+
+            if (updateHash && history.replaceState) {
+                history.replaceState(null, '', `#${name}`);
+            }
+        };
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => activate(tab.dataset.settingsTab));
+        });
+
+        const hash = window.location.hash.replace('#', '');
+        const valid = [...tabs].some((tab) => tab.dataset.settingsTab === hash);
+        activate(valid ? hash : tabs[0].dataset.settingsTab, false);
+    }
+
+    function initRichEditors() {
+        const textareas = document.querySelectorAll('textarea.rich-editor');
+
+        if (!textareas.length || typeof window.Quill === 'undefined') return;
+
+        textareas.forEach((textarea) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'rich-editor-shell overflow-hidden rounded-xl border border-stone-300 bg-white';
+            textarea.parentNode.insertBefore(wrapper, textarea.nextSibling);
+
+            const editor = document.createElement('div');
+            editor.innerHTML = textarea.value || '';
+            wrapper.appendChild(editor);
+            textarea.classList.add('hidden');
+
+            const quill = new window.Quill(editor, {
+                theme: 'snow',
+                placeholder: textarea.getAttribute('placeholder') || 'Tulis konten di sini…',
+                modules: {
+                    toolbar: [
+                        [{ header: [2, 3, false] }],
+                        ['bold', 'italic', 'underline', 'strike'],
+                        [{ list: 'ordered' }, { list: 'bullet' }],
+                        ['blockquote', 'link'],
+                        ['clean'],
+                    ],
+                },
+            });
+
+            textarea.closest('form')?.addEventListener('submit', () => {
+                const html = quill.root.innerHTML.trim();
+                textarea.value = html === '<p><br></p>' ? '' : html;
+            });
+        });
+    }
+
+    function initConfirmations() {
+        document.querySelectorAll('[data-confirm]').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                const message = form.dataset.confirm || 'Yakin ingin melanjutkan?';
+
+                if (!window.confirm(message)) {
+                    event.preventDefault();
+                }
+            });
+        });
+    }
+
+    function initPasswordToggles() {
+        document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+            const input = document.getElementById(button.dataset.passwordToggle);
+
+            if (!input) return;
+
+            button.addEventListener('click', () => {
+                const visible = input.type === 'text';
+                input.type = visible ? 'password' : 'text';
+                button.setAttribute('aria-label', visible ? 'Tampilkan password' : 'Sembunyikan password');
+            });
+        });
+    }
+
+    function initAutoSubmit() {
+        document.querySelectorAll('[data-auto-submit]').forEach((select) => {
+            select.addEventListener('change', () => select.form?.requestSubmit());
+        });
+    }
+
+    function initFlashDismiss() {
+        document.querySelectorAll('[data-flash]').forEach((flash) => {
+            const close = flash.querySelector('[data-flash-close]');
+
+            close?.addEventListener('click', () => flash.remove());
+
+            window.setTimeout(() => {
+                flash.style.transition = 'opacity 400ms ease, transform 400ms ease';
+                flash.style.opacity = '0';
+                flash.style.transform = 'translateY(-6px)';
+
+                window.setTimeout(() => flash.remove(), 450);
+            }, 7000);
+        });
+    }
+})();

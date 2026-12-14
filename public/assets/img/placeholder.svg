@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#123427"/>
+  <circle cx="930" cy="130" r="210" fill="#1d4835"/>
+  <path d="M-80 820 330 450l220 245 160-165 570 470H-80Z" fill="#081f16"/>
+  <path d="M-120 900 330 338l465 562H-120Z" fill="#174631"/>
+  <path d="M330 338 536 598l-72-35-50 34-84-85-73 54-61-62L330 338Z" fill="#cce5d5" fill-opacity=".85"/>
+  <path d="M645 730 945 415l380 485H645Z" fill="#1b543c"/>
+  <path d="M945 415 1100 635l-80-23-58 40-91-81-70 48-38-56 182-148Z" fill="#9dcaaf" fill-opacity=".65"/>
+  <path d="M0 790c190-42 285 9 425-18s236-97 386-74c132 20 238 86 389 59v143H0V790Z" fill="#f5efe2"/>
+  <path d="m429 655 75-122 50 82 30-43 71 83H429Z" fill="#f5efe2"/>
+  <text x="82" y="140" fill="#f5efe2" font-family="Georgia, serif" font-size="58" font-style="italic">The outdoors</text>
+  <text x="82" y="205" fill="#f5efe2" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-2">is calling.</text>
+  <text x="86" y="265" fill="#cce5d5" font-family="Arial, sans-serif" font-size="18" letter-spacing="6">APEX EVENT ORGANIZER</text>
+  <circle cx="1080" cy="790" r="48" fill="none" stroke="#f5efe2" stroke-opacity=".5"/>
+  <path d="m1058 804 22-39 22 39h-44Z" fill="#f5efe2"/>
+</svg>
