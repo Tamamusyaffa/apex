@@ -14,6 +14,8 @@ $routes->get('event', 'Events::index');
 $routes->get('event/(:segment)', 'Events::show/$1');
 $routes->get('artikel', 'Articles::index');
 $routes->get('artikel/(:segment)', 'Articles::show/$1');
+$routes->get('portofolio', 'Portfolios::index');
+$routes->get('portofolio/(:segment)', 'Portfolios::show/$1');
 $routes->get('tentang', 'Pages::about');
 $routes->get('halaman/(:segment)', 'Pages::show/$1');
 $routes->get('kontak', 'Contact::index');
@@ -47,6 +49,13 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
         $routes->get('articles/(:num)/edit', 'Articles::edit/$1');
         $routes->post('articles/(:num)/update', 'Articles::update/$1');
         $routes->post('articles/(:num)/delete', 'Articles::delete/$1');
+
+        $routes->get('portfolios', 'Portfolios::index');
+        $routes->get('portfolios/new', 'Portfolios::create');
+        $routes->post('portfolios', 'Portfolios::store');
+        $routes->get('portfolios/(:num)/edit', 'Portfolios::edit/$1');
+        $routes->post('portfolios/(:num)/update', 'Portfolios::update/$1');
+        $routes->post('portfolios/(:num)/delete', 'Portfolios::delete/$1');
 
         $routes->get('pages', 'Pages::index');
         $routes->get('pages/new', 'Pages::create');

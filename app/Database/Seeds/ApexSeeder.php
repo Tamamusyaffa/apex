@@ -70,6 +70,10 @@ class ApexSeeder extends Seeder
             $this->seedPages($now);
         }
 
+        if ($this->db->tableExists('portfolios') && $this->db->table('portfolios')->countAllResults() === 0) {
+            $this->seedPortfolios($now);
+        }
+
         if ($this->db->table('contact_messages')->countAllResults() === 0) {
             $this->db->table('contact_messages')->insertBatch([
                 [
@@ -525,6 +529,169 @@ HTML,
             $article['created_at'] = $now;
             $article['updated_at'] = $now;
             $this->db->table('articles')->insert($article);
+        }
+    }
+
+    private function seedPortfolios(string $now): void
+    {
+        $portfolios = [
+            [
+                'title'            => 'Explore Camp Dieng 2026: Sunrise di Atas Awan',
+                'slug'             => 'explore-camp-dieng-2026',
+                'category'         => 'camping',
+                'client'           => 'Apex Explore Community',
+                'location'         => 'Dieng, Wonosobo, Jawa Tengah',
+                'event_date'       => date('Y-m-d', strtotime('-34 days')),
+                'excerpt'          => 'Camping komunitas dua hari satu malam untuk 32 peserta, lengkap dengan api unggun, sesi fotografi, dan sunrise di Bukit Sikunir.',
+                'description'      => <<<'HTML'
+<p>Explore Camp Dieng 2026 adalah program camping komunitas yang dirancang untuk peserta usia 18–35 tahun, banyak di antaranya baru pertama kali berkemah. Apex menangani perizinan, logistik, transportasi, konsumsi, dan seluruh rangkaian acara.</p>
+<h2>Tantangan</h2>
+<p>Cuaca Dieng pada malam hari turun mendekati 9°C dan sebagian peserta belum memiliki pengalaman camping di ketinggian. Tim perlu memastikan kenyamanan peserta tanpa mengurangi sensasi petualangan.</p>
+<h2>Yang kami lakukan</h2>
+<ul>
+<li>Menyiapkan tenda double-layer, sleeping bag, dan matras untuk 32 peserta.</li>
+<li>Membuat jadwal acara yang fleksibel terhadap perubahan cuaca.</li>
+<li>Menempatkan dua pemandu dan satu tim medis di lokasi.</li>
+<li>Mengadakan sesi api unggun, sharing circle, dan fotografi pagi.</li>
+</ul>
+<h2>Hasil</h2>
+<p>Seluruh rangkaian acara berjalan sesuai rencana. Peserta memberikan rating kepuasan 4,9/5 dan 86% menyatakan ingin mengikuti program Apex berikutnya.</p>
+HTML,
+                'image'            => 'uploads/portfolios/explore-camp-dieng.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Explore Camp Dieng 2026 — Apex Event Organizer',
+                'meta_description' => 'Studi kasus camping komunitas Apex di Dieng untuk 32 peserta: logistik, pemandu, api unggun, dan sunrise Sikunir.',
+            ],
+            [
+                'title'            => 'Pendakian Bersama Komunitas Langkah Kaki',
+                'slug'             => 'pendakian-komunitas-langkah-kaki',
+                'category'         => 'hiking',
+                'client'           => 'Komunitas Langkah Kaki',
+                'location'         => 'Gunung Prau, Wonosobo',
+                'event_date'       => date('Y-m-d', strtotime('-58 days')),
+                'excerpt'          => 'Open trip pendakian Gunung Prau untuk 24 anggota komunitas, dengan pemandu lokal, porter, dan dokumentasi profesional.',
+                'description'      => <<<'HTML'
+<p>Komunitas Langkah Kaki ingin mengadakan pendakian rutin tahunan yang terasa berbeda. Apex membantu mengemas perjalanan 2D1N ke Gunung Prau dengan pengalaman yang aman, tertata, dan tetap dekat dengan alam.</p>
+<h2>Ruang lingkup</h2>
+<ul>
+<li>Koordinasi izin dan registrasi pendakian untuk 24 peserta.</li>
+<li>Transportasi pulang-pergi dari Yogyakarta.</li>
+<li>Empat pemandu, dua porter, dan perlengkapan camping lengkap.</li>
+<li>Dokumentasi foto dan video highlight kegiatan.</li>
+</ul>
+<h2>Hasil</h2>
+<p>Peserta tiba di puncak tepat saat matahari terbit. Program ini menjadi agenda tahunan komunitas dan telah dikonfirmasi untuk diulang pada tahun berikutnya.</p>
+HTML,
+                'image'            => 'uploads/portfolios/pendakian-komunitas-prau.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Pendakian Komunitas Langkah Kaki — Apex',
+                'meta_description' => 'Studi kasus pendakian Gunung Prau bersama Komunitas Langkah Kaki: 24 peserta, pemandu lokal, dan dokumentasi profesional.',
+            ],
+            [
+                'title'            => 'Rafting Retreat Tim Nusantara Digital',
+                'slug'             => 'rafting-retreat-nusantara-digital',
+                'category'         => 'corporate',
+                'client'           => 'PT Nusantara Digital',
+                'location'         => 'Sungai Elo, Magelang',
+                'event_date'       => date('Y-m-d', strtotime('-21 days')),
+                'excerpt'          => 'Program retreat satu hari untuk 38 karyawan yang menggabungkan rafting, games kolaborasi, dan sesi refleksi tim.',
+                'description'      => <<<'HTML'
+<p>PT Nusantara Digital ingin mengadakan kegiatan tim yang menyegarkan setelah periode rilis produk yang padat. Mereka membutuhkan program satu hari yang menantang, aman, dan relevan dengan tujuan kolaborasi tim.</p>
+<h2>Konsep acara</h2>
+<p>Kami menggabungkan rafting di Sungai Elo dengan sesi debrief terstruktur setelah aktivitas. Setiap perahu terdiri dari peserta dari divisi berbeda untuk mendorong komunikasi lintas tim.</p>
+<h2>Hasil</h2>
+<ul>
+<li>38 peserta terbagi dalam 6 perahu dengan guide bersertifikat.</li>
+<li>Skor keterlibatan peserta 4,8/5 dari survei internal perusahaan.</li>
+<li>Tim HR menjadikan program ini bagian dari agenda retreat tahunan.</li>
+</ul>
+HTML,
+                'image'            => 'uploads/portfolios/rafting-retreat-nusantara.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Rafting Retreat Nusantara Digital — Apex',
+                'meta_description' => 'Studi kasus corporate retreat PT Nusantara Digital: rafting di Sungai Elo untuk 38 peserta dan sesi kolaborasi tim.',
+            ],
+            [
+                'title'            => 'Ekspedisi Rinjani: Misi 5 Hari 4 Malam',
+                'slug'             => 'ekspedisi-rinjani-misi-5-hari',
+                'category'         => 'ekspedisi',
+                'client'           => 'Open Trip Apex',
+                'location'         => 'Gunung Rinjani, Lombok, NTB',
+                'event_date'       => date('Y-m-d', strtotime('-72 days')),
+                'excerpt'          => 'Ekspedisi terbatas 12 pendaki melintasi Sembalun–Senaru, bermalam di Danau Segara Anak, dan menikmati sumber air panas alami.',
+                'description'      => <<<'HTML'
+<p>Ekspedisi Rinjani adalah program unggulan Apex untuk pendaki yang ingin naik level. Peserta dibatasi 12 orang agar rasio pendampingan tetap ideal dan pengalaman lebih personal.</p>
+<h2>Persiapan</h2>
+<p>Dua minggu sebelum keberangkatan, peserta mengikuti sesi online mengenai perlengkapan, manajemen energi, dan kebugaran. Tim juga melakukan pemeriksaan kesehatan pada hari kedatangan.</p>
+<h2>Pelaksanaan</h2>
+<ul>
+<li>Rute Sembalun–Plawangan Sembalun–Danau Segara Anak–Plawangan Senaru.</li>
+<li>Rasio peserta dan tim pendukung 1:2.</li>
+<li>Peralatan gunung tinggi, makanan bergizi, dan pemeriksaan harian.</li>
+<li>Pembersihan area camp sebelum meninggalkan lokasi.</li>
+</ul>
+<p>Seluruh peserta kembali dengan selamat dan program ini menjadi salah satu portofolio ekspedisi andalan Apex.</p>
+HTML,
+                'image'            => 'uploads/portfolios/ekspedisi-rinjani.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Ekspedisi Rinjani 5D4N — Apex Event Organizer',
+                'meta_description' => 'Studi kasus ekspedisi Gunung Rinjani 5 hari 4 malam bersama Apex: 12 pendaki, rute Sembalun–Senaru, dan Danau Segara Anak.',
+            ],
+            [
+                'title'            => 'Campfire Team Retreat Ruang Kerja Coworking',
+                'slug'             => 'campfire-team-retreat-ruang-kerja',
+                'category'         => 'team-building',
+                'client'           => 'Ruang Kerja Coworking',
+                'location'         => 'Kaliurang, Sleman, Yogyakarta',
+                'event_date'       => date('Y-m-d', strtotime('-14 days')),
+                'excerpt'          => 'Retreat dua hari untuk tim berjumlah 26 orang dengan permainan kolaborasi, api unggun, dan sesi perencanaan strategi di alam terbuka.',
+                'description'      => <<<'HTML'
+<p>Ruang Kerja Coworking membawa tim operasional dan komunitasnya ke Kaliurang untuk retreat dua hari. Tujuan utamanya adalah memperkuat komunikasi dan menyusun rencana kolaborasi kuartal berikutnya.</p>
+<h2>Aktivitas</h2>
+<ul>
+<li>Ice breaking dan permainan komunikasi kelompok kecil.</li>
+<li>Eksplorasi jalur alam sekitar dengan tantangan kolaboratif.</li>
+<li>Makan malam barbeque dan sesi api unggun.</li>
+<li>Workshop perencanaan yang difasilitasi tim Apex.</li>
+</ul>
+<h2>Hasil</h2>
+<p>Tim menyelesaikan rencana kolaborasi kuartal berikutnya sebelum acara berakhir. Peserta menilai fasilitator, konsumsi, dan lokasi dengan rata-rata 4,9/5.</p>
+HTML,
+                'image'            => 'uploads/portfolios/campfire-retreat-ruang-kerja.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Campfire Team Retreat Ruang Kerja — Apex',
+                'meta_description' => 'Studi kasus team retreat Ruang Kerja Coworking di Kaliurang: 26 peserta, permainan kolaborasi, api unggun, dan workshop.',
+            ],
+            [
+                'title'            => 'Pendakian Gunung Gede Alumni Universitas',
+                'slug'             => 'pendakian-gunung-gede-alumni-universitas',
+                'category'         => 'hiking',
+                'client'           => 'Ikatan Alumni Universitas',
+                'location'         => 'Cibodas, Jawa Barat',
+                'event_date'       => date('Y-m-d', strtotime('-95 days')),
+                'excerpt'          => 'Reuni alumni di jalur pendakian Gunung Gede: 16 peserta, tiga hari dua malam, dan misi bersih jalur bersama.',
+                'description'      => <<<'HTML'
+<p>Ikatan Alumni Universitas ingin merayakan reuni dengan cara yang bermakna. Bersama Apex, mereka merancang pendakian 3D2N ke Gunung Gede via Cibodas yang juga memasukkan kegiatan bersih jalur.</p>
+<h2>Detail program</h2>
+<ul>
+<li>16 peserta dengan empat pemandu dan dua porter.</li>
+<li>Camp di Kandang Badak dan area Surya Kencana.</li>
+<li>Aksi bersih jalur dengan membawa kembali sampah yang ditemukan.</li>
+<li>Dokumentasi perjalanan dan foto bersama di puncak.</li>
+</ul>
+<p>Program berlangsung aman dan menjadi awal dari rencana trip alumni berikutnya ke destinasi baru.</p>
+HTML,
+                'image'            => 'uploads/portfolios/pendakian-gede-alumni.jpg',
+                'status'           => 'published',
+                'meta_title'       => 'Portofolio Pendakian Gunung Gede Alumni — Apex',
+                'meta_description' => 'Studi kasus reuni alumni di Gunung Gede via Cibodas bersama Apex: 16 peserta, tiga hari dua malam, dan aksi bersih jalur.',
+            ],
+        ];
+
+        foreach ($portfolios as $portfolio) {
+            $portfolio['created_at'] = $now;
+            $portfolio['updated_at'] = $now;
+            $this->db->table('portfolios')->insert($portfolio);
         }
     }
 

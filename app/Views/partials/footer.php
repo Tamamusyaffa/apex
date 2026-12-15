@@ -53,24 +53,26 @@ $siteName   = cms_setting('site_name') ?: 'Apex Event Organizer';
         <div class="container-x grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.55fr_.8fr_.8fr_1.2fr] lg:py-16">
             <div>
                 <a href="<?= site_url('/') ?>" class="inline-flex items-center gap-3" aria-label="<?= esc($siteName, 'attr') ?>">
-                    <?php if ($footerLogo !== '') : ?>
-                        <span class="inline-flex items-center rounded-2xl bg-sand-50 px-4 py-2.5">
-                            <img src="<?= esc(media_url($footerLogo), 'attr') ?>" alt="<?= esc($siteName, 'attr') ?>" class="h-9 w-auto max-w-[190px] object-contain">
-                        </span>
-                    <?php else : ?>
-                        <span class="grid h-11 w-11 place-items-center rounded-full bg-sand-50 text-forest-950">
-                            <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
-                                <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
-                                <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
-                            </svg>
-                        </span>
-                        <span class="flex flex-col leading-none">
-                            <span class="font-display text-2xl font-bold tracking-[-0.04em]"><?= esc($shortName) ?><span class="text-ember-400">.</span></span>
-                            <?php if ($logoSub !== '') : ?>
-                                <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-sand-200/55"><?= esc($logoSub) ?></span>
+                    <span class="relative block shrink-0">
+                        <span class="grid h-11 w-11 overflow-hidden rounded-full <?= $footerLogo !== '' ? 'bg-white ring-1 ring-white/20' : 'bg-sand-50 text-forest-950' ?>">
+                            <?php if ($footerLogo !== '') : ?>
+                                <img src="<?= esc(media_url($footerLogo), 'attr') ?>" alt="Logo <?= esc($siteName, 'attr') ?>" class="h-full w-full object-cover">
+                            <?php else : ?>
+                                <span class="grid h-full w-full place-items-center">
+                                    <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
+                                        <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
+                                        <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
+                                    </svg>
+                                </span>
                             <?php endif; ?>
                         </span>
-                    <?php endif; ?>
+                    </span>
+                    <span class="flex flex-col leading-none">
+                        <span class="font-display text-2xl font-bold tracking-[-0.04em]"><?= esc($shortName) ?><span class="text-ember-400">.</span></span>
+                        <?php if ($logoSub !== '') : ?>
+                            <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-sand-200/55"><?= esc($logoSub) ?></span>
+                        <?php endif; ?>
+                    </span>
                 </a>
                 <?php if (cms_setting('footer_description') !== '') : ?>
                     <p class="mt-6 max-w-sm text-pretty text-sm leading-7 text-sand-200/65">

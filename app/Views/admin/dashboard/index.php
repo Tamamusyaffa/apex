@@ -161,6 +161,14 @@
                     <span class="grid h-8 w-8 place-items-center rounded-full bg-ember-600 text-white"><?= icon('edit', 'h-4 w-4') ?></span>
                     <span class="text-[10px] font-extrabold text-stone-600">Artikel</span>
                 </a>
+                <a href="<?= site_url('admin/portfolios') ?>" class="flex flex-col items-center justify-center gap-2 rounded-xl border border-stone-200 bg-sand-50/60 px-3 py-4 text-center transition hover:border-forest-300 hover:bg-forest-50">
+                    <span class="grid h-8 w-8 place-items-center rounded-full bg-forest-600 text-white"><?= icon('briefcase', 'h-4 w-4') ?></span>
+                    <span class="text-[10px] font-extrabold text-stone-600">Portofolio</span>
+                </a>
+                <a href="<?= site_url('admin/messages') ?>" class="flex flex-col items-center justify-center gap-2 rounded-xl border border-stone-200 bg-sand-50/60 px-3 py-4 text-center transition hover:border-forest-300 hover:bg-forest-50">
+                    <span class="grid h-8 w-8 place-items-center rounded-full bg-[#0f7a40] text-white"><?= icon('message-circle', 'h-4 w-4') ?></span>
+                    <span class="text-[10px] font-extrabold text-stone-600">Pesan</span>
+                </a>
                 <a href="<?= site_url('admin/pages') ?>" class="flex flex-col items-center justify-center gap-2 rounded-xl border border-stone-200 bg-sand-50/60 px-3 py-4 text-center transition hover:border-forest-300 hover:bg-forest-50">
                     <span class="grid h-8 w-8 place-items-center rounded-full bg-stone-700 text-white"><?= icon('file-text', 'h-4 w-4') ?></span>
                     <span class="text-[10px] font-extrabold text-stone-600">Halaman</span>

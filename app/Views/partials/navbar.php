@@ -6,6 +6,7 @@ $headerCta = cms_setting('header_cta_label');
 $navItems  = [
     ['label' => 'Beranda', 'url' => site_url('/'), 'match' => url_is('/')],
     ['label' => 'Event', 'url' => site_url('event'), 'match' => url_is('event*')],
+    ['label' => 'Portofolio', 'url' => site_url('portofolio'), 'match' => url_is('portofolio*')],
     ['label' => 'Jurnal', 'url' => site_url('artikel'), 'match' => url_is('artikel*')],
     ['label' => 'Tentang', 'url' => site_url('tentang'), 'match' => url_is('tentang*') || url_is('halaman*')],
     ['label' => 'Kontak', 'url' => site_url('kontak'), 'match' => url_is('kontak*')],
@@ -14,26 +15,30 @@ $navItems  = [
 <header id="site-header" data-site-header class="sticky top-0 z-40 border-b border-transparent bg-sand-50/90 backdrop-blur-xl transition-all duration-300">
     <div class="container-x flex h-[76px] items-center justify-between gap-6">
         <a href="<?= site_url('/') ?>" class="group flex shrink-0 items-center gap-3" aria-label="<?= esc(site_setting('site_name', 'Apex Event Organizer')) ?> — Beranda">
-            <?php if ($logo !== '') : ?>
-                <img src="<?= esc(media_url($logo), 'attr') ?>" alt="<?= esc(site_setting('site_name', 'Apex Event Organizer')) ?>" class="h-12 w-auto object-contain">
-            <?php else : ?>
-                <span class="relative grid h-11 w-11 place-items-center rounded-full bg-forest-900 text-sand-50 shadow-[0_8px_20px_-10px_rgba(18,52,39,.6)] transition-transform duration-500 group-hover:-rotate-6">
-                    <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
-                        <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
-                        <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
-                    </svg>
-                    <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-sand-50 bg-ember-500"></span>
-                </span>
-                <span class="flex flex-col leading-none">
-                    <span class="font-display text-[25px] font-bold tracking-[-0.045em] text-forest-950"><?= esc($shortName) ?><span class="text-ember-500">.</span></span>
-                    <?php if ($logoSub !== '') : ?>
-                        <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-stone-600"><?= esc($logoSub) ?></span>
+            <span class="relative block shrink-0 transition-transform duration-500 group-hover:-rotate-6">
+                <span class="grid h-11 w-11 overflow-hidden rounded-full <?= $logo !== '' ? 'bg-white ring-1 ring-forest-900/10' : 'bg-forest-900 text-sand-50' ?> shadow-[0_8px_20px_-10px_rgba(18,52,39,.6)]">
+                    <?php if ($logo !== '') : ?>
+                        <img src="<?= esc(media_url($logo), 'attr') ?>" alt="Logo <?= esc(site_setting('site_name', 'Apex Event Organizer'), 'attr') ?>" class="h-full w-full object-cover">
+                    <?php else : ?>
+                        <span class="grid h-full w-full place-items-center">
+                            <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
+                                <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
+                                <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
+                            </svg>
+                        </span>
                     <?php endif; ?>
                 </span>
-            <?php endif; ?>
+                <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-sand-50 bg-ember-500"></span>
+            </span>
+            <span class="flex flex-col leading-none">
+                <span class="font-display text-[25px] font-bold tracking-[-0.045em] text-forest-950"><?= esc($shortName) ?><span class="text-ember-500">.</span></span>
+                <?php if ($logoSub !== '') : ?>
+                    <span class="mt-1 text-[7.5px] font-extrabold uppercase tracking-[0.28em] text-stone-600"><?= esc($logoSub) ?></span>
+                <?php endif; ?>
+            </span>
         </a>
 
-        <nav class="hidden items-center gap-6 min-[960px]:flex xl:gap-7" aria-label="Navigasi utama">
+        <nav class="hidden items-center gap-5 min-[960px]:flex xl:gap-7" aria-label="Navigasi utama">
             <?php foreach ($navItems as $item) : ?>
                 <a href="<?= $item['url'] ?>" class="nav-link <?= $item['match'] ? 'is-active' : '' ?>"><?= esc($item['label']) ?></a>
             <?php endforeach; ?>

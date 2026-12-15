@@ -35,6 +35,21 @@ class Apex extends BaseConfig
     ];
 
     /**
+     * Portfolio categories.
+     *
+     * @var array<string, string>
+     */
+    public array $portfolioCategories = [
+        'hiking'        => 'Pendakian',
+        'camping'       => 'Camping',
+        'rafting'       => 'Rafting',
+        'ekspedisi'     => 'Ekspedisi',
+        'team-building' => 'Team Building',
+        'corporate'     => 'Corporate Event',
+        'lainnya'       => 'Lainnya',
+    ];
+
+    /**
      * Difficulty levels.
      *
      * @var list<string>
@@ -325,7 +340,7 @@ class Apex extends BaseConfig
             'folder'  => 'settings',
             'remove'  => 'remove_logo',
             'label'   => 'Logo website',
-            'help'    => 'Format PNG/JPG/WEBP transparan disarankan, maksimal 4 MB. Kosongkan untuk memakai logo teks bawaan.',
+            'help'    => 'Hanya mengganti ikon logo bulat di samping nama brand. Gunakan gambar persegi (PNG/JPG/WEBP), maksimal 4 MB.',
             'default' => '',
             'preview' => 'object-contain bg-white p-3',
         ],
@@ -335,7 +350,7 @@ class Apex extends BaseConfig
             'folder'     => 'settings',
             'remove'     => 'remove_favicon',
             'label'      => 'Favicon website',
-            'help'       => 'Format PNG atau ICO persegi (disarankan 64×64 px), maksimal 4 MB. Kosongkan untuk memakai favicon bawaan.',
+            'help'       => 'Gunakan gambar persegi (PNG/JPG/WEBP disarankan 64×64 px, ICO juga didukung), maksimal 4 MB. Kosongkan untuk memakai favicon bawaan.',
             'default'    => '',
             'allow_icon' => true,
             'preview'    => 'object-contain bg-white p-3',

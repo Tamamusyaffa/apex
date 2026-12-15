@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\ArticleModel;
 use App\Models\EventModel;
 use App\Models\PageModel;
+use App\Models\PortfolioModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Sitemap extends BaseController
@@ -15,6 +16,7 @@ class Sitemap extends BaseController
             ['loc' => site_url('/'), 'priority' => '1.0'],
             ['loc' => site_url('event'), 'priority' => '0.9'],
             ['loc' => site_url('artikel'), 'priority' => '0.8'],
+            ['loc' => site_url('portofolio'), 'priority' => '0.8'],
             ['loc' => site_url('tentang'), 'priority' => '0.6'],
             ['loc' => site_url('kontak'), 'priority' => '0.7'],
         ];
@@ -25,6 +27,10 @@ class Sitemap extends BaseController
 
         foreach ((new ArticleModel())->where('status', 'published')->findAll() as $article) {
             $urls[] = ['loc' => site_url('artikel/' . $article['slug']), 'priority' => '0.7'];
+        }
+
+        foreach ((new PortfolioModel())->where('status', 'published')->findAll() as $portfolio) {
+            $urls[] = ['loc' => site_url('portofolio/' . $portfolio['slug']), 'priority' => '0.7'];
         }
 
         foreach ((new PageModel())->where('status', 'published')->findAll() as $page) {

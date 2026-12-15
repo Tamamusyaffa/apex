@@ -10,6 +10,7 @@ Dibangun dengan **CodeIgniter 4.7.7** dan **Tailwind CSS 4.3**. CSS sudah dikomp
 
 ### Website publik
 - Landing page dengan hero, event unggulan, tentang, kategori aktivitas, statistik, testimoni, jurnal, galeri, dan CTA.
+- Menu **Portofolio** di navigasi landing page (desktop & mobile) + halaman portofolio dengan filter kategori, pencarian, studi kasus, dan proyek terkait.
 - Halaman daftar event dengan pencarian, filter kategori, dan pagination.
 - Detail event: deskripsi, itinerary, fasilitas, titik kumpul, harga, kuota, dan tombol pendaftaran via WhatsApp.
 - Halaman jurnal/artikel dengan pencarian, kategori, dan pagination.
@@ -26,6 +27,7 @@ Dibangun dengan **CodeIgniter 4.7.7** dan **Tailwind CSS 4.3**. CSS sudah dikomp
 - Dashboard statistik, event terbaru, pesan terbaru, dan jadwal terdekat.
 - CRUD Event (upload gambar, status draft/published, event unggulan, itinerary, fasilitas, SEO).
 - CRUD Artikel (rich text editor, status, tanggal terbit, penulis, SEO).
+- CRUD Portofolio (klien, lokasi, tanggal kegiatan, kategori, gambar, studi kasus, SEO).
 - CRUD Halaman/CMS (tentang, syarat & ketentuan, kebijakan privasi, dan halaman baru).
 - CMS landing page lengkap: identitas/brand, logo, favicon, hero, event unggulan, tentang, kategori, statistik, testimoni, jurnal, galeri, footer, kontak, media sosial, dan SEO.
 - Setiap bagian landing page dapat ditampilkan/disembunyikan dari pengaturan.
@@ -139,13 +141,22 @@ Buka **Dashboard → Pengaturan**. Tersedia 11 tab:
 
 Setiap tab dilengkapi pilihan **Tampilkan/Sembunyikan** untuk bagian yang relevan. Setelah selesai, klik **Simpan pengaturan**.
 
-- **Logo** tampil di header, footer, dan area admin. Gunakan PNG/JPG/WEBP dengan latar transparan bila memungkinkan.
-- **Favicon** tampil di tab browser. Gunakan PNG persegi 64×64 px atau file ICO.
-- Menghapus gambar dari pengaturan akan mengembalikan logo teks/favicon bawaan.
+- **Logo** hanya mengganti ikon bulat di samping nama brand. Teks brand seperti **Apex. Event Organizer** dan **Apex. Control Room** tetap tampil. Gunakan gambar persegi (PNG/JPG/WEBP) agar hasil potongan bulat maksimal.
+- **Favicon** tampil di tab browser. Gunakan gambar persegi (PNG/JPG/WEBP disarankan 64×64 px) atau file ICO.
+- Menghapus logo/favicon dari pengaturan akan mengembalikan ikon bawaan.
 
-Jika melakukan pembaruan dari versi awal, jalankan seeder untuk menambahkan field CMS baru tanpa menimpa konten yang sudah ada:
+### Mengelola portofolio
+
+Menu **Portofolio** di landing page mengarah ke `/portofolio`. Daftar proyek dikelola dari **Dashboard → Portofolio**:
+
+- Tambah/edit proyek: judul, kategori, klien/komunitas, lokasi, tanggal kegiatan, ringkasan, studi kasus (rich text), gambar, status, dan SEO.
+- Filter kategori tersedia di halaman publik: Pendakian, Camping, Rafting, Ekspedisi, Team Building, Corporate Event, dan Lainnya.
+- Portofolio berstatus `published` otomatis masuk ke halaman publik dan `sitemap.xml`.
+
+Jika melakukan pembaruan dari versi awal, jalankan migrasi dan seeder untuk menambahkan tabel portofolio serta field CMS baru tanpa menimpa konten yang sudah ada:
 
 ```bash
+php spark migrate
 php spark db:seed ApexSeeder
 ```
 

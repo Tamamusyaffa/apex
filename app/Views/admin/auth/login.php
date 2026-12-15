@@ -19,22 +19,25 @@
             <div class="absolute inset-0 topo-pattern opacity-60"></div>
 
             <div class="relative flex items-center gap-3">
-                <?php if (cms_setting('logo') !== '') : ?>
-                    <span class="inline-flex rounded-xl bg-sand-50 px-3 py-2">
-                        <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="<?= esc(cms_setting('site_name'), 'attr') ?>" class="h-8 w-auto max-w-[180px] object-contain">
+                <span class="relative shrink-0">
+                    <span class="grid h-11 w-11 overflow-hidden rounded-full <?= cms_setting('logo') !== '' ? 'bg-white ring-1 ring-white/20' : 'bg-sand-50 text-forest-950' ?>">
+                        <?php if (cms_setting('logo') !== '') : ?>
+                            <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="Logo <?= esc(cms_setting('site_name') ?: 'Apex Event Organizer', 'attr') ?>" class="h-full w-full object-cover">
+                        <?php else : ?>
+                            <span class="grid h-full w-full place-items-center">
+                                <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
+                                    <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
+                                    <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
+                                </svg>
+                            </span>
+                        <?php endif; ?>
                     </span>
-                <?php else : ?>
-                    <span class="grid h-11 w-11 place-items-center rounded-full bg-sand-50 text-forest-950">
-                        <svg viewBox="0 0 40 40" class="h-6 w-6" fill="none" aria-hidden="true">
-                            <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
-                            <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
-                        </svg>
-                    </span>
-                    <span class="flex flex-col leading-none">
-                        <span class="font-display text-2xl font-bold tracking-[-0.04em]"><?= esc(cms_setting('site_short_name') ?: 'Apex') ?><span class="text-ember-400">.</span></span>
-                        <span class="mt-1 text-[7px] font-extrabold uppercase tracking-[0.28em] text-sand-200/50"><?= esc(cms_setting('logo_subtext')) ?></span>
-                    </span>
-                <?php endif; ?>
+                    <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-forest-950 bg-ember-500"></span>
+                </span>
+                <span class="flex flex-col leading-none">
+                    <span class="font-display text-2xl font-bold tracking-[-0.04em]"><?= esc(cms_setting('site_short_name') ?: 'Apex') ?><span class="text-ember-400">.</span></span>
+                    <span class="mt-1 text-[7px] font-extrabold uppercase tracking-[0.28em] text-sand-200/50"><?= esc(cms_setting('logo_subtext')) ?></span>
+                </span>
             </div>
 
             <div class="relative mt-auto max-w-xl">
@@ -61,17 +64,27 @@
 
             <div class="relative w-full max-w-[430px]">
                 <a href="<?= site_url('/') ?>" class="mb-10 flex items-center gap-3 lg:hidden">
-                    <?php if (cms_setting('logo') !== '') : ?>
-                        <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="<?= esc(cms_setting('site_name'), 'attr') ?>" class="h-10 w-auto max-w-[190px] object-contain">
-                    <?php else : ?>
-                        <span class="grid h-10 w-10 place-items-center rounded-full bg-forest-900 text-sand-50">
-                            <svg viewBox="0 0 40 40" class="h-5 w-5" fill="none" aria-hidden="true">
-                                <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
-                                <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
-                            </svg>
+                    <span class="relative shrink-0">
+                        <span class="grid h-10 w-10 overflow-hidden rounded-full <?= cms_setting('logo') !== '' ? 'bg-white ring-1 ring-forest-900/10' : 'bg-forest-900 text-sand-50' ?>">
+                            <?php if (cms_setting('logo') !== '') : ?>
+                                <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="Logo <?= esc(cms_setting('site_name') ?: 'Apex Event Organizer', 'attr') ?>" class="h-full w-full object-cover">
+                            <?php else : ?>
+                                <span class="grid h-full w-full place-items-center">
+                                    <svg viewBox="0 0 40 40" class="h-5 w-5" fill="none" aria-hidden="true">
+                                        <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
+                                        <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
+                                    </svg>
+                                </span>
+                            <?php endif; ?>
                         </span>
+                        <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-sand-100 bg-ember-500"></span>
+                    </span>
+                    <span class="flex flex-col leading-none">
                         <span class="font-display text-2xl font-bold tracking-[-0.04em] text-forest-950"><?= esc(cms_setting('site_short_name') ?: 'Apex') ?><span class="text-ember-500">.</span></span>
-                    <?php endif; ?>
+                        <?php if (cms_setting('logo_subtext') !== '') : ?>
+                            <span class="mt-1 text-[7px] font-extrabold uppercase tracking-[0.28em] text-stone-500"><?= esc(cms_setting('logo_subtext')) ?></span>
+                        <?php endif; ?>
+                    </span>
                 </a>
 
                 <div class="rounded-[1.75rem] border border-stone-200/80 bg-white p-6 shadow-[0_30px_70px_-55px_rgba(8,31,22,.5)] sm:p-9">

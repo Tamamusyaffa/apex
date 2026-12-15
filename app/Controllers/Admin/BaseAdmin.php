@@ -78,7 +78,7 @@ abstract class BaseAdmin extends BaseController
         }
 
         if (! isset($extensions[$mime])) {
-            return ['path' => $current, 'error' => $allowIcon ? 'Format favicon harus PNG atau ICO.' : 'Format gambar harus JPG, PNG, WEBP, atau GIF.'];
+            return ['path' => $current, 'error' => $allowIcon ? 'Format favicon harus PNG, JPG, WEBP, atau ICO.' : 'Format gambar harus JPG, PNG, WEBP, atau GIF.'];
         }
 
         if ($file->getSize() > 4 * 1024 * 1024) {

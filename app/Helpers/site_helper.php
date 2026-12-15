@@ -402,6 +402,13 @@ if (! function_exists('article_categories')) {
     }
 }
 
+if (! function_exists('portfolio_category_label')) {
+    function portfolio_category_label(?string $key): string
+    {
+        return config('Apex')->portfolioCategories[$key] ?? 'Portofolio';
+    }
+}
+
 if (! function_exists('days_until')) {
     function days_until(?string $date): ?int
     {

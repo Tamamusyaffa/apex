@@ -5,6 +5,7 @@ $navGroups = [
     ],
     'Konten' => [
         ['label' => 'Event', 'url' => site_url('admin/events'), 'icon' => 'calendar-days', 'active' => url_is('admin/events*')],
+        ['label' => 'Portofolio', 'url' => site_url('admin/portfolios'), 'icon' => 'briefcase', 'active' => url_is('admin/portfolios*')],
         ['label' => 'Artikel', 'url' => site_url('admin/articles'), 'icon' => 'newspaper', 'active' => url_is('admin/articles*')],
         ['label' => 'Halaman & CMS', 'url' => site_url('admin/pages'), 'icon' => 'file-text', 'active' => url_is('admin/pages*')],
     ],
@@ -23,22 +24,25 @@ $navGroups = [
 
     <div class="relative flex h-16 shrink-0 items-center border-b border-white/10 px-5">
         <a href="<?= site_url('admin') ?>" class="flex items-center gap-3">
-            <?php if (cms_setting('logo') !== '') : ?>
-                <span class="inline-flex rounded-lg bg-sand-50 px-2.5 py-1.5">
-                    <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="<?= esc(cms_setting('site_name'), 'attr') ?>" class="h-6 w-auto max-w-[170px] object-contain">
+            <span class="relative shrink-0">
+                <span class="grid h-9 w-9 overflow-hidden rounded-full <?= cms_setting('logo') !== '' ? 'bg-white ring-1 ring-white/20' : 'bg-sand-50 text-forest-950' ?>">
+                    <?php if (cms_setting('logo') !== '') : ?>
+                        <img src="<?= esc(media_url(cms_setting('logo')), 'attr') ?>" alt="Logo <?= esc(cms_setting('site_name') ?: 'Apex Event Organizer', 'attr') ?>" class="h-full w-full object-cover">
+                    <?php else : ?>
+                        <span class="grid h-full w-full place-items-center">
+                            <svg viewBox="0 0 40 40" class="h-5 w-5" fill="none" aria-hidden="true">
+                                <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
+                                <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
+                            </svg>
+                        </span>
+                    <?php endif; ?>
                 </span>
-            <?php else : ?>
-                <span class="grid h-9 w-9 place-items-center rounded-full bg-sand-50 text-forest-950">
-                    <svg viewBox="0 0 40 40" class="h-5 w-5" fill="none" aria-hidden="true">
-                        <path d="M4 31 17.5 7 24 19l3.8-6L36 31H4Z" fill="currentColor"/>
-                        <path d="m17.5 7 5 9-5-3-3.6 4.4L11 12l6.5-5Z" fill="#e65e2e"/>
-                    </svg>
-                </span>
-                <span class="flex flex-col leading-none">
-                    <span class="font-display text-xl font-bold tracking-[-0.04em]"><?= esc(cms_setting('site_short_name') ?: 'Apex') ?><span class="text-ember-400">.</span></span>
-                    <span class="mt-1 text-[6.5px] font-extrabold uppercase tracking-[0.25em] text-white/35">Control Room</span>
-                </span>
-            <?php endif; ?>
+                <span class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-forest-950 bg-ember-500"></span>
+            </span>
+            <span class="flex flex-col leading-none">
+                <span class="font-display text-xl font-bold tracking-[-0.04em]"><?= esc(cms_setting('site_short_name') ?: 'Apex') ?><span class="text-ember-400">.</span></span>
+                <span class="mt-1 text-[6.5px] font-extrabold uppercase tracking-[0.25em] text-white/35">Control Room</span>
+            </span>
         </a>
         <button type="button" data-sidebar-close class="ml-auto grid h-8 w-8 place-items-center rounded-lg text-white/40 transition hover:bg-white/10 hover:text-white lg:hidden" aria-label="Tutup menu">
             <?= icon('x', 'h-4 w-4') ?>
