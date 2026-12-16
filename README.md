@@ -9,7 +9,7 @@ Dibangun dengan **CodeIgniter 4.7.7** dan **Tailwind CSS 4.3**. CSS sudah dikomp
 ## Fitur
 
 ### Website publik
-- Landing page dengan hero, event unggulan, tentang, kategori aktivitas, statistik, testimoni, jurnal, galeri, dan CTA.
+- Landing page dengan hero **video background** (autoplay, muted, loop, fallback poster), event unggulan, tentang, kategori aktivitas, statistik, testimoni, jurnal, galeri, dan CTA.
 - Menu **Portofolio** di navigasi landing page (desktop & mobile) + halaman portofolio dengan filter kategori, pencarian, studi kasus, dan proyek terkait.
 - Halaman daftar event dengan pencarian, filter kategori, dan pagination.
 - Detail event: deskripsi, itinerary, fasilitas, titik kumpul, harga, kuota, dan tombol pendaftaran via WhatsApp.
@@ -128,7 +128,7 @@ Buka **Dashboard → Pengaturan**. Tersedia 11 tab:
 | Tab | Yang diatur |
 |---|---|
 | Identitas & Brand | Nama website, wordmark, tagline, pengumuman, logo, favicon |
-| Hero | Semua teks hero, label tombol, gambar utama & gambar kecil, alt text |
+| Hero | Video background (upload MP4/WebM atau URL), poster/gambar cadangan, semua teks hero, label tombol, alt text |
 | Event Unggulan | Eyebrow, judul, deskripsi, label tombol, teks saat event kosong |
 | Tentang | Cerita, foto, kutipan, nilai, badge pengalaman, tombol |
 | Kategori | Judul bagian serta nama dan deskripsi setiap kategori aktivitas |
@@ -141,6 +141,9 @@ Buka **Dashboard → Pengaturan**. Tersedia 11 tab:
 
 Setiap tab dilengkapi pilihan **Tampilkan/Sembunyikan** untuk bagian yang relevan. Setelah selesai, klik **Simpan pengaturan**.
 
+- **Video background hero:** unggah file MP4/WebM (maks. 40 MB) atau isi kolom URL video. Jika URL diisi, URL dipakai menggantikan file upload. Video diputar otomatis tanpa suara dan berhenti otomatis bila pengunjung mengaktifkan *prefers-reduced-motion*.
+- **Poster hero:** gambar yang tampil saat video sedang dimuat, gagal diputar, atau dihapus. Jika video dihapus, hero otomatis memakai poster sebagai background gambar.
+- Jika hosting membatasi upload, pastikan `upload_max_filesize` dan `post_max_size` PHP minimal 48M untuk video mendekati 40 MB. Video contoh sudah dioptimasi menjadi 720p ±0,9 MB sehingga tetap bisa diunggah pada batas default XAMPP/PHP 2 MB.
 - **Logo** hanya mengganti ikon bulat di samping nama brand. Teks brand seperti **Apex. Event Organizer** dan **Apex. Control Room** tetap tampil. Gunakan gambar persegi (PNG/JPG/WEBP) agar hasil potongan bulat maksimal.
 - **Favicon** tampil di tab browser. Gunakan gambar persegi (PNG/JPG/WEBP disarankan 64×64 px) atau file ICO.
 - Menghapus logo/favicon dari pengaturan akan mengembalikan ikon bawaan.

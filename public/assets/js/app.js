@@ -12,8 +12,10 @@
     ready(() => {
         initMobileMenu();
         initHeader();
+        initHeroVideo();
         initReveal();
         initUploadPreviews();
+        initVideoPreviews();
         initSlugFields();
         initAdminSidebar();
         initSettingsTabs();
@@ -175,6 +177,41 @@
         window.addEventListener('scroll', update, { passive: true });
     }
 
+    function initHeroVideo() {
+        const video = document.querySelector('[data-hero-video]');
+        if (!video) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const syncPlayback = () => {
+            if (reduceMotion.matches) {
+                video.pause();
+                video.removeAttribute('autoplay');
+                return;
+            }
+
+            const playback = video.play();
+            if (playback && typeof playback.catch === 'function') {
+                playback.catch(() => {});
+            }
+        };
+
+        const hideBrokenVideo = () => {
+            video.style.display = 'none';
+        };
+
+        video.addEventListener('error', hideBrokenVideo);
+        video.querySelector('source')?.addEventListener('error', hideBrokenVideo);
+
+        syncPlayback();
+
+        if (typeof reduceMotion.addEventListener === 'function') {
+            reduceMotion.addEventListener('change', syncPlayback);
+        } else if (typeof reduceMotion.addListener === 'function') {
+            reduceMotion.addListener(syncPlayback);
+        }
+    }
+
     function initReveal() {
         const items = document.querySelectorAll('.reveal');
         if (!items.length) return;
@@ -219,6 +256,32 @@
                     });
 
                     reader.readAsDataURL(file);
+                }
+            });
+        });
+    }
+
+    function initVideoPreviews() {
+        document.querySelectorAll('[data-video-input]').forEach((input) => {
+            const field = input.closest('[data-video-field]');
+            const targetSelector = input.dataset.previewTarget;
+            const target = targetSelector ? document.querySelector(targetSelector) : null;
+            const emptyState = field?.querySelector('[data-video-empty]');
+            const fileName = input.closest('label')?.querySelector('[data-file-name]');
+            const removeCheckbox = field?.querySelector('[data-video-remove]');
+
+            input.addEventListener('change', () => {
+                const file = input.files?.[0];
+                if (!file) return;
+
+                if (removeCheckbox) removeCheckbox.checked = false;
+                if (fileName) fileName.textContent = file.name;
+
+                if (target && file.type.startsWith('video/')) {
+                    target.src = URL.createObjectURL(file);
+                    target.classList.remove('hidden');
+                    emptyState?.classList.add('hidden');
+                    target.load();
                 }
             });
         });

@@ -98,6 +98,53 @@ abstract class BaseAdmin extends BaseController
         return ['path' => 'uploads/' . trim($folder, '/') . '/' . $newName, 'error' => null];
     }
 
+    /**
+     * Handle an optional background video upload (MP4/WebM, max 40 MB).
+     *
+     * @return array{path: string|null, error: string|null}
+     */
+    protected function handleVideoUpload(string $field, string $folder, ?string $current = null): array
+    {
+        $file = $this->request->getFile($field);
+
+        if (! $file || $file->getError() === UPLOAD_ERR_NO_FILE) {
+            return ['path' => $current, 'error' => null];
+        }
+
+        if (! $file->isValid() || $file->hasMoved()) {
+            return ['path' => $current, 'error' => 'Video gagal diunggah. Pastikan ukuran file tidak melebihi batas upload server.'];
+        }
+
+        $mime = strtolower((string) $file->getMimeType());
+        $extensions = [
+            'video/mp4'  => 'mp4',
+            'video/webm' => 'webm',
+        ];
+
+        if (! isset($extensions[$mime])) {
+            return ['path' => $current, 'error' => 'Format video harus MP4 atau WebM.'];
+        }
+
+        if ($file->getSize() > 40 * 1024 * 1024) {
+            return ['path' => $current, 'error' => 'Ukuran video maksimal 40 MB.'];
+        }
+
+        $folder = trim($folder, '/');
+        $target = FCPATH . 'uploads/' . $folder;
+
+        if (! is_dir($target) && ! @mkdir($target, 0755, true) && ! is_dir($target)) {
+            return ['path' => $current, 'error' => 'Folder video tidak dapat dibuat. Periksa izin folder uploads.'];
+        }
+
+        $newName = pathinfo($file->getRandomName(), PATHINFO_FILENAME) . '.' . $extensions[$mime];
+
+        if (! $file->move($target, $newName)) {
+            return ['path' => $current, 'error' => 'Video gagal disimpan. Periksa izin folder uploads.'];
+        }
+
+        return ['path' => 'uploads/' . $folder . '/' . $newName, 'error' => null];
+    }
+
     protected function deleteUpload(?string $path): void
     {
         $path = (string) $path;

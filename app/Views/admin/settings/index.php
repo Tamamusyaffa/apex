@@ -5,7 +5,7 @@
 $firstTab      = array_key_first($tabs);
 $uploadTitles  = [
     'general' => 'Logo & Favicon',
-    'hero'    => 'Gambar Hero',
+    'hero'    => 'Video & Poster Hero',
     'about'   => 'Foto Tentang',
 ];
 ?>
@@ -74,11 +74,16 @@ $uploadTitles  = [
                                 <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ember-100 text-ember-700"><?= icon('image', 'h-4 w-4') ?></span>
                                 <div>
                                     <h2 class="text-sm font-extrabold text-forest-950"><?= esc($uploadTitles[$tabKey] ?? 'Gambar') ?></h2>
-                                    <p class="text-[10px] text-stone-400">Format JPG, PNG, WEBP, atau GIF. Maksimal 4 MB per gambar.</p>
+                                    <p class="text-[10px] text-stone-400">Kelola gambar dan video untuk bagian ini. Ikuti ketentuan format pada masing-masing kolom.</p>
                                 </div>
                             </div>
                             <div class="mt-4 grid gap-4 sm:grid-cols-2">
                                 <?php foreach ($uploadsByGroup[$tabKey] as $key => $upload) : ?>
+                                    <?php
+                                    $partial = ($upload['kind'] ?? 'image') === 'video'
+                                        ? 'admin/partials/video_setting'
+                                        : 'admin/partials/image_setting';
+                                    ?>
                                     <?= $this->setData([
                                         'name'         => $upload['field'],
                                         'current'      => (string) ($settings[$key] ?? ''),
@@ -86,7 +91,7 @@ $uploadTitles  = [
                                         'help'         => $upload['help'],
                                         'removeName'   => $upload['remove'],
                                         'previewClass' => $upload['preview'] ?? '',
-                                    ])->include('admin/partials/image_setting', null, false) ?>
+                                    ])->include($partial, null, false) ?>
                                 <?php endforeach; ?>
                             </div>
                         </div>

@@ -23,6 +23,7 @@ Lisensi: https://unsplash.com/license
 
 - Foto rafting event: https://www.pexels.com/photo/people-on-blue-rubber-boat-11599087/ — Prabowo Laksono
 - Foto artikel rafting: https://www.pexels.com/photo/people-riding-on-inflatable-boat-1732278/ — Tom Fisk
+- Video background hero: https://www.pexels.com/video/a-person-standing-on-top-of-a-mountain-looking-at-the-sky-18013551/
 
 Lisensi: https://www.pexels.com/license/
 

@@ -94,12 +94,16 @@ class Settings extends BaseAdmin
                 continue;
             }
 
-            $upload = $this->handleUpload(
-                $config['field'],
-                $config['folder'],
-                $oldPath !== '' ? $oldPath : null,
-                ! empty($config['allow_icon'])
-            );
+            if (($config['kind'] ?? 'image') === 'video') {
+                $upload = $this->handleVideoUpload($config['field'], $config['folder'], $oldPath !== '' ? $oldPath : null);
+            } else {
+                $upload = $this->handleUpload(
+                    $config['field'],
+                    $config['folder'],
+                    $oldPath !== '' ? $oldPath : null,
+                    ! empty($config['allow_icon'])
+                );
+            }
 
             if ($upload['error']) {
                 foreach ($newUploads as $newUpload) {

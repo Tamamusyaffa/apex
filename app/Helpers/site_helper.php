@@ -131,6 +131,39 @@ if (! function_exists('favicon_mime')) {
     }
 }
 
+if (! function_exists('hero_video_source')) {
+    /**
+     * URL video background hero: URL eksternal diprioritaskan, lalu file lokal.
+     * Mengembalikan string kosong jika tidak ada video yang bisa dipakai.
+     */
+    function hero_video_source(): string
+    {
+        $url = trim(cms_setting('hero_video_url'));
+
+        if ($url !== '') {
+            return $url;
+        }
+
+        $path = trim(cms_setting('hero_video'));
+
+        if ($path === '') {
+            return '';
+        }
+
+        if (preg_match('#^(https?:)?//#i', $path)) {
+            return $path;
+        }
+
+        $local = ltrim($path, '/');
+
+        if (! is_file(FCPATH . $local)) {
+            return '';
+        }
+
+        return media_url($local);
+    }
+}
+
 if (! function_exists('name_initials')) {
     function name_initials(?string $name, string $fallback = 'AP'): string
     {
