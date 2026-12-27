@@ -10,7 +10,7 @@
     <link rel="preload" href="<?= base_url('assets/fonts/fraunces-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= base_url('assets/fonts/manrope-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>?v=<?= filemtime(FCPATH . 'assets/css/app.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/vendor/quill/quill.snow.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/vendor/quill/quill.snow.css') ?>?v=<?= filemtime(FCPATH . 'assets/vendor/quill/quill.snow.css') ?>">
     <?= $this->renderSection('head') ?>
 </head>
 <body class="min-h-full bg-[#f3f1eb] font-sans text-stone-800 antialiased">
@@ -65,7 +65,7 @@
         </main>
     </div>
 
-    <script src="<?= base_url('assets/vendor/quill/quill.js') ?>"></script>
+    <script src="<?= base_url('assets/vendor/quill/quill.js') ?>?v=<?= filemtime(FCPATH . 'assets/vendor/quill/quill.js') ?>"></script>
     <script src="<?= base_url('assets/js/app.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/app.js') ?>" defer></script>
     <?= $this->renderSection('scripts') ?>
 </body>
